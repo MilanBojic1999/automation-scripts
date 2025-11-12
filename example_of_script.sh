@@ -9,22 +9,28 @@ YELLOW='\033[1;33m'
 RED='\033[0;31m'
 NC='\033[0m' # Vracamo pocetnu vrednost
 
-
 BACKUP_DIR="/backups"
 SOURCE_DIR="/home/user/documents"
+LOG_FILE="/var/log/backup.log"
 DATE=$(date +%Y%m%d_%H%M%S)
 BACKUP_FILE="backup_${DATE}.tar.gz"
+
+# Logging funkcija
+log_message() {
+    echo "[$(date '+%Y-%m-%d %H:%M:%S')] $1" | tee -a "$LOG_FILE"
+}
 
 # krejiramo direktorijum
 mkdir -p "$BACKUP_DIR"
 
 # krejiramo backup
-echo "Starting backup..."
+log_message "Pocinje Bekap $SOURCE_DIR"
 tar -czf "${BACKUP_DIR}/${BACKUP_FILE}" "$SOURCE_DIR"
 
 if [ $? -eq 0 ]; then
-    echo "Backup successful: ${BACKUP_FILE}"
+    SIZE=$(du -h "${BACKUP_DIR}/${BACKUP_FILE}" | cut -f1)
+    log_message "Bekap uspesan: ${BACKUP_FILE} (${SIZE})"
 else
-    echo "Backup failed!" >&2
+    log_message "GRESKA: Bekap ne uspesan!"
     exit 1
 fi
