@@ -14,6 +14,7 @@ SOURCE_DIR="/home/user/documents"
 LOG_FILE="/var/log/backup.log"
 DATE=$(date +%Y%m%d_%H%M%S)
 BACKUP_FILE="backup_${DATE}.tar.gz"
+DUMMY=1
 
 # Logging funkcija
 log_message() {
