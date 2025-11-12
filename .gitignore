@@ -1,0 +1,6 @@
+*.log
+
+priemr_folder/
+priemr_folder/*
+
+!skripta_za_cuvanje.log
